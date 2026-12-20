@@ -1382,6 +1382,14 @@ html.js .reveal.is-in {
 }
 .projects-list .cat-facts { margin-top: 6px; }
 
+.projects-actions {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: clamp(24px, 2.8vw, 38px) auto 0;
+  padding-inline: var(--pad);
+}
+.projects-actions .actions { margin-top: 0; }
+
 /* Skills */
 
 .skills-grid {
@@ -1599,6 +1607,7 @@ html.js .reveal.is-in {
   .primary-nav,
   .header-meta,
   .actions,
+  .projects-actions,
   .theme-switch,
   .footer-print,
   [data-print] { display: none !important; }
