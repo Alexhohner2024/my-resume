@@ -312,17 +312,20 @@ button { font: inherit; color: inherit; }
 
 .header-meta {
   display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   justify-self: end;
   font-stretch: 112%;
   font-size: 11px;
-  line-height: 1;
+  line-height: 1.2;
   font-weight: 650;
   letter-spacing: 0.075em;
   text-transform: uppercase;
   white-space: nowrap;
 }
+.header-meta .meta-line { display: inline-flex; align-items: baseline; gap: 4px; }
+.header-meta .meta-sep { opacity: 0.55; }
 
 .header-meta time {
   font-variant-numeric: tabular-nums;
@@ -1824,9 +1827,9 @@ html.js .reveal.is-in {
 }
 
 /* Header fits five nav items: tighten gaps, then drop the clock */
-@media (max-width: 1120px) {
-  .primary-nav { gap: clamp(10px, 1.6vw, 22px); }
+@media (max-width: 1320px) {
+  .primary-nav { gap: clamp(10px, 1.4vw, 20px); }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .header-meta { display: none; }
 }

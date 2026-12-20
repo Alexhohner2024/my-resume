@@ -10,22 +10,34 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  /* Clock — Bucharest time */
+  /* Clock — Bucharest date, time to the second, and UTC offset */
   const clock = document.querySelector("[data-clock]");
+  const clockTz = document.querySelector("[data-clock-tz]");
   if (clock) {
     const fmt = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Europe/Bucharest",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-      hour12: false,
+      second: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "shortOffset",
     });
     const tick = () => {
       const now = new Date();
-      clock.textContent = fmt.format(now);
+      const parts = {};
+      fmt.formatToParts(now).forEach((part) => { parts[part.type] = part.value; });
+      clock.textContent = `${parts.day} ${parts.month} ${parts.year} · ${parts.hour}:${parts.minute}:${parts.second}`;
       clock.setAttribute("datetime", now.toISOString());
+      if (clockTz) clockTz.textContent = (parts.timeZoneName || "GMT+2").replace("GMT", "UTC");
     };
     tick();
-    setInterval(tick, 15000);
+    setTimeout(() => {
+      tick();
+      setInterval(tick, 1000);
+    }, 1000 - (Date.now() % 1000));
   }
 
   /* Mobile menu */
