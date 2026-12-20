@@ -21,7 +21,14 @@
   --page-max: 1320px;
   --pad: clamp(24px, 4.5vw, 56px);
   --gap: 16px;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-mottle-light: url("textures/paper-mottle-light.png");
+  --tex-tooth-light: url("textures/paper-tooth-light.webp");
+  --tex-mottle-dark: url("textures/paper-mottle-dark.png");
+  --tex-tooth-dark: url("textures/paper-tooth-dark.webp");
+  --grain-mottle: var(--tex-mottle-light);
+  --grain-tooth: var(--tex-tooth-light);
+  --band-mottle: var(--tex-mottle-dark);
+  --band-tooth: var(--tex-tooth-dark);
   color-scheme: light;
 }
 
@@ -38,7 +45,10 @@
     --signal: #eea283;
     --shot-edge: rgba(0, 0, 0, 0.5);
     --shade: 0 1px 2px rgba(0, 0, 0, 0.45), 0 22px 48px -20px rgba(0, 0, 0, 0.7);
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-mottle: var(--tex-mottle-dark);
+    --grain-tooth: var(--tex-tooth-dark);
+    --band-mottle: var(--tex-mottle-light);
+    --band-tooth: var(--tex-tooth-light);
     color-scheme: dark;
   }
 }
@@ -55,7 +65,10 @@
   --signal: #eea283;
   --shot-edge: rgba(0, 0, 0, 0.5);
   --shade: 0 1px 2px rgba(0, 0, 0, 0.45), 0 22px 48px -20px rgba(0, 0, 0, 0.7);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-mottle: var(--tex-mottle-dark);
+  --grain-tooth: var(--tex-tooth-dark);
+  --band-mottle: var(--tex-mottle-light);
+  --band-tooth: var(--tex-tooth-light);
   color-scheme: dark;
 }
 
@@ -73,8 +86,9 @@ body {
   margin: 0;
   overflow-x: clip;
   background-color: var(--paper);
-  background-image: var(--grain);
-  background-size: 160px 160px;
+  background-image: var(--grain-mottle), var(--grain-tooth);
+  background-size: 480px 480px, 240px 240px;
+  background-blend-mode: normal, multiply;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -200,9 +214,10 @@ button { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: color-mix(in srgb, var(--paper) 91%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background-color: var(--paper);
+  background-image: var(--grain-mottle), var(--grain-tooth);
+  background-size: 480px 480px, 240px 240px;
+  background-blend-mode: normal, multiply;
   border-bottom: 1px solid var(--rule);
   transition: border-color 0.25s ease;
 }
@@ -371,7 +386,10 @@ button { font: inherit; color: inherit; }
 .site-menu {
   display: none;
   border-top: 1px solid var(--rule-soft);
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--grain-mottle), var(--grain-tooth);
+  background-size: 480px 480px, 240px 240px;
+  background-blend-mode: normal, multiply;
 }
 .site-menu ol {
   list-style: none;
@@ -957,7 +975,10 @@ button { font: inherit; color: inherit; }
 .site-footer {
   --band: var(--ink);
   --band-text: var(--paper);
-  background: var(--band);
+  background-color: var(--band);
+  background-image: var(--band-mottle), var(--band-tooth);
+  background-size: 480px 480px, 240px 240px;
+  background-blend-mode: normal, multiply;
   color: var(--band-text);
   padding: clamp(48px, 6vw, 88px) 0 24px;
 }
@@ -1600,6 +1621,11 @@ html.js .reveal.is-in {
     line-height: 1.45;
     background-color: var(--paper);
   }
+  /* Paper grain is a screen effect: flatten it for print so blend modes cannot wash out the ink band. */
+  body, .site-header, .site-menu, .site-footer {
+    background-image: none !important;
+    background-blend-mode: normal !important;
+  }
 
   .skip,
   .menu-btn,
@@ -1623,9 +1649,7 @@ html.js .reveal.is-in {
   .site-header {
     position: static;
     border-bottom: 1px solid var(--rule);
-    background: var(--paper);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background-color: var(--paper);
   }
   .header-bar {
     display: grid;
