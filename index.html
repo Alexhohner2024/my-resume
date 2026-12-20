@@ -1,787 +1,559 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexandru Babaian - Resume</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Arial', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
-            padding: 20px;
-        }
-        
-        .resume-container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, rgba(52, 152, 219, 0.9), rgba(41, 128, 185, 0.9));
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 40px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 8px 32px rgba(52, 152, 219, 0.3);
-        }
-        
-        .profile-photo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 4px solid white;
-            margin: 0 auto 20px;
-            background: url('https://raw.githubusercontent.com/Alexhohner2024/my-resume/main/photo.png') center/cover;
-        }
-        
-        .name {
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        
-        .title {
-            font-size: 18px;
-            opacity: 0.9;
-            margin-bottom: 20px;
-        }
-        
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-        }
-        
-        .content {
-            padding: 40px;
-        }
-        
-        .section {
-            margin-bottom: 30px;
-        }
-        
-        .section-title {
-            font-size: 22px;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #3498db;
-        }
-        
-        .summary {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #555;
-            background: linear-gradient(135deg, #f8f9fa, #ffffff);
-            padding: 25px;
-            border-radius: 10px;
-            border-left: 4px solid #3498db;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        
-        .job {
-            margin-bottom: 25px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-left: 4px solid #3498db;
-            border-radius: 5px;
-        }
-        
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .job-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        
-        .company {
-            font-size: 16px;
-            color: #3498db;
-            margin-top: 2px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .country-flag {
-            display: inline-block;
-            width: 20px;
-            height: 14px;
-            margin-right: 8px;
-            border-radius: 2px;
-            vertical-align: middle;
-        }
-        
-        .flag-ro { background: linear-gradient(to right, #003da5 33%, #fdd116 33%, #fdd116 66%, #ce1126 66%); }
-        .flag-ua { background: linear-gradient(to bottom, #0057b7 50%, #ffd700 50%); }
-        .flag-ru { background: linear-gradient(to bottom, white 33%, #0039a6 33%, #0039a6 66%, #d52b1e 66%); }
-        .flag-fr { background: linear-gradient(to right, #0055a4 33%, white 33%, white 66%, #ef4135 66%); }
-        .flag-ca { 
-            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_Canada_%28Pantone%29.svg/20px-Flag_of_Canada_%28Pantone%29.svg.png') center/cover;
-        }
-        
-        .job-date {
-            font-size: 14px;
-            color: #666;
-            white-space: nowrap;
-        }
-        
-        .job-description {
-            margin-top: 10px;
-            line-height: 1.6;
-        }
-        
-        .skills-list {
-            margin-top: 10px;
-            font-size: 14px;
-            color: #555;
-            font-style: italic;
-        }
-        
-        .languages {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-        
-        .language {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 15px;
-            background: #f8f9fa;
-            border-radius: 5px;
-        }
-        
-        .education-item {
-            margin-bottom: 8px;
-            padding: 10px;
-            background: #f8f9fa;
-            border-radius: 5px;
-        }
-        
-        .education-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 2px;
-        }
-        
-        .degree {
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        
-        .school {
-            color: #3498db;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .year {
-            font-size: 14px;
-            color: #666;
-        }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-        
-        .skill-category {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 5px;
-        }
-        
-        .skill-category h4 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        
-        .skill-list {
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
-            .resume-container {
-                box-shadow: none;
-                border-radius: 0;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .content {
-                padding: 20px;
-            }
-            .job-header {
-                flex-direction: column;
-            }
-            .contact-info {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandru Babaian — AI Trainer &amp; Automation Specialist</title>
+<meta name="description" content="Resume of Alexandru Babaian: AI trainer and automation specialist with an insurance-domain background across Romania and Ukraine.">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<script>
+(function () {
+  var r = document.documentElement;
+  r.classList.add("js");
+  try {
+    var t = localStorage.getItem("ab-theme");
+    if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1a17'/%3E%3Cpath d='M8 25 16 7l8 18M11.5 18.5h9' fill='none' stroke='%23f7f5ef' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://alexhohner2024.github.io/my-resume/">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div class="resume-container">
-        <div class="header">
-            <div class="profile-photo"></div>
-            <h1 class="name">Alexandru Babaian</h1>
-            <p class="title">IT Support Engineer | Customer Support Representative</p>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <span>📧</span> oleksandr.babaian@isellmore.com
-                </div>
-                <div class="contact-item">
-                    <span>📱</span> +40755741613
-                </div>
-                <div class="contact-item">
-                    <span>📍</span> Constanta, Romania
-                </div>
-                <div class="contact-item">
-                    <a href="https://www.linkedin.com/in/oleksandr-babaian-83a803151" target="_blank" style="color: white; text-decoration: none;">
-                        <span>💼</span> LinkedIn
-                    </a>
-                </div>
-            </div>
-        </div>
+<body id="top">
 
-        <div class="content">
-            <section class="section">
-                <h2 class="section-title">Professional Summary</h2>
-                <p class="summary">
-                    Multilingual IT Specialist with extensive experience in technical support, process automation, and AI-driven solutions for clients and digital workflows. Expert in problem diagnosis, software and hardware configuration, chatbot development, and client training for IT product usage. Specialized in automation tools (Make.com), AI integration (ChatGPT, Claude), and bot development for Telegram and WhatsApp. Experience working with international clients and testing software functionality across different language versions.
-                </p>
-            </section>
+<a class="skip" href="#main">Skip to content</a>
 
-            <section class="section">
-                <h2 class="section-title">Professional Experience</h2>
-                
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">IT Support Engineer</div>
-                            <div class="company">
-                                <span class="country-flag flag-ro"></span>
-                                <a href="https://isellmore.com" target="_blank" style="color: #3498db; text-decoration: none;">
-                                iSellMore SFA Solutions
-                                </a>
-                            </div>
-                        </div>
-                        <div class="job-date">Oct 2024 - Present</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Providing comprehensive technical support to multilingual clients</li>
-                            <li>Diagnosing and resolving complex user problems across different language versions</li>
-                            <li>Testing software localization accuracy for Romanian, Russian, and Ukrainian interfaces</li>
-                            <li>Identifying and reporting localization bugs using internal bug tracking systems</li>
-                            <li>Software and hardware configuration and maintenance for international users</li>
-                            <li>Training clients in IT product usage with multilingual documentation</li>
-                            <li>Documenting and reporting client requests with linguistic precision</li>
-                        </ul>
-                        <div class="skills-list">
-                            <strong>Technologies:</strong> VPN, OLAP, Networking, Office 365, Jira, iOS, Microsoft Exchange, Remote Desktop, Atlassian JIRA, Android Testing, Microsoft Teams, Monday CRM, Binotel
-                        </div>
-                    </div>
-                </div>
+<header class="site-header" id="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="#top" aria-label="Alexandru Babaian — resume">
+      <span class="brand-box">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 25.5 16 6.5l8 19M11.6 18.6h8.8" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        </svg>
+        <span class="brand-name">Alex Babaian</span>
+      </span>
+      <span class="brand-sub">Curriculum<br>Vitae</span>
+    </a>
 
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Insurance Broker</div>
-                            <div class="company">
-                                <span class="country-flag flag-ro"></span>
-                                Destine Broker de Asigurare-Reasigurare
-                            </div>
-                        </div>
-                        <div class="job-date">Feb 2024 - Present</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Managing insurance policies and client relationships</li>
-                            <li>Processing multilingual documentation for international clients</li>
-                            <li>Quality assurance of translated insurance materials</li>
-                            <li>Sales and client communication in multiple languages</li>
-                        </ul>
-                        <div class="skills-list">
-                            <strong>Skills:</strong> Sales, Insurance, Auto Insurance, Life Insurance, Health Insurance, Communication & Negotiation, Multilingual Documentation
-                        </div>
-                    </div>
-                </div>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#profile"><span class="n">01</span><span>Profile</span></a>
+      <a href="#experience"><span class="n">02</span><span>Experience</span></a>
+      <a href="#projects"><span class="n">03</span><span>Projects</span></a>
+      <a href="#skills"><span class="n">04</span><span>Skills</span></a>
+      <a href="#education"><span class="n">05</span><span>Education</span></a>
+    </nav>
 
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Logistics Officer</div>
-                            <div class="company">
-                                <span class="country-flag flag-ro"></span>
-                                Tulcea Humanitarian Logistics Hub
-                            </div>
-                        </div>
-                        <div class="job-date">Feb 2022 - Jul 2023</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Processing customs documents in multiple languages</li>
-                            <li>Managing humanitarian goods arrival and documentation</li>
-                            <li>Collaborating with international customs brokers</li>
-                            <li>Quality control of multilingual shipping documentation</li>
-                            <li>Coordinating loading/unloading operations</li>
-                        </ul>
-                        <div class="skills-list">
-                            <strong>Skills:</strong> Customs Operations, Document Management, International Logistics, Quality Control, Multilingual Documentation
-                        </div>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Maritime Agent</div>
-                            <div class="company">
-                                <span class="country-flag flag-ua"></span>
-                                BIO-CONSULTING UKRAINE LTD
-                            </div>
-                        </div>
-                        <div class="job-date">Sep 2018 - Feb 2022</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Registered incoming and outgoing ship declarations</li>
-                            <li>Provided multilingual support for customs commissions</li>
-                            <li>Represented ship interests in international port operations</li>
-                            <li>Accompanied tourists with multilingual guide services</li>
-                            <li>Managed international maritime documentation</li>
-                        </ul>
-                        <div class="skills-list">
-                            <strong>Skills:</strong> Maritime Operations, Customs Declarations, International Relations, Tourism Services, Multilingual Support
-                        </div>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Project Manager</div>
-                            <div class="company">
-                                <span class="country-flag flag-ua"></span>
-                                <span class="country-flag flag-ca"></span>
-                                <a href="https://www.facebook.com/uhbdp/" target="_blank" style="color: #3498db; text-decoration: none;">
-                                Ukrainian Horticulture Business Development Project (UHBDP)
-                                </a>
-                            </div>
-                        </div>
-                        <div class="job-date">Sep 2017 - May 2019</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Managed key initiatives supporting Ukraine's horticultural sector development</li>
-                            <li>Supervised project operations and coordinated with stakeholders</li>
-                            <li>Implemented strategies for increased productivity, market access, and sustainability for local farmers</li>
-                            <li>Facilitated training programs for agricultural communities</li>
-                            <li>Promoted environmentally friendly practices in agricultural sector</li>
-                            <li>Led multichannel marketing initiatives for agricultural products</li>
-                        </ul>
-                        <div class="skills-list">
-                            <strong>Skills:</strong> Project Management, Team Leadership, Strategic Planning, Stakeholder Coordination, Digital Marketing, Multichannel Marketing, Agricultural Development, Training Facilitation
-                        </div>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Insurance Broker</div>
-                            <div class="company">
-                                <span class="country-flag flag-ua"></span>
-                                PJSC "TAS INSURANCE COMPANY"
-                            </div>
-                        </div>
-                        <div class="job-date">Jun 2015 - Present</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Supervise daily branch operations ensuring company standards compliance</li>
-                            <li>Manage and train teams to improve performance and customer satisfaction</li>
-                            <li>Develop and implement sales and marketing strategies</li>
-                            <li>Monitor branch performance through financial analysis</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Head of Claims Department</div>
-                            <div class="company">
-                                <span class="country-flag flag-ua"></span>
-                                INSURANCE PJSC "KRONA"
-                            </div>
-                        </div>
-                        <div class="job-date">Mar 2008 - Jun 2015</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Evaluated and analyzed client damages with high accuracy</li>
-                            <li>Managed multilingual claim documentation and processing</li>
-                            <li>Ensured compensation calculations met policy terms</li>
-                            <li>Optimized internal processes and reduced resolution time</li>
-                            <li>Provided emergency support and clear communication to international clients</li>
-                            <li>Maintained high levels of customer satisfaction across language barriers</li>
-                        </ul>
-                        <div class="skills-list">
-                            <strong>Skills:</strong> Claims Assessment, Process Optimization, Client Communication, Quality Assurance, Multilingual Support, Microsoft Office Suite
-                        </div>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Service Desk Specialist</div>
-                            <div class="company">
-                                <span class="country-flag flag-ro"></span>
-                                <span class="country-flag flag-ua"></span>
-                                Freelance
-                            </div>
-                        </div>
-                        <div class="job-date">Mar 2007 - Present</div>
-                    </div>
-                    <div class="job-description">
-                        <ul>
-                            <li>Recording and resolving technical problems across multiple platforms and languages</li>
-                            <li>Processing service requests and providing technical support through various channels in multiple languages</li>
-                            <li>Testing web-based applications and mobile apps for localization accuracy</li>
-                            <li>Executing test cases to ensure linguistic and functional quality</li>
-                            <li>Planning and implementing IT changes with consideration for localization requirements</li>
-                            <li>Monitoring systems to prevent problems and investigating recurring localization issues</li>
-                            <li>Collaborating with international teams to resolve cross-language compatibility problems</li>
-                        </ul>
-                        <div class="skills-list">
-                            <strong>Technologies:</strong> Windows, Linux, VPN, Active Directory, Networking, Office 365, Windows Server, Microsoft Exchange, Google Docs, ServiceNow, Network Administration, Localization Testing
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">Education</h2>
-                <div class="education-item">
-                    <div class="degree">Certified Insurance Distributor and Reinsurer Manager</div>
-                    <div class="education-content">
-                        <div class="school">
-                            <span class="country-flag flag-ro"></span>
-                            Institute of Financial Studies (ISF)
-                        </div>
-                        <div class="year">2024</div>
-                    </div>
-                </div>
-                <div class="education-item">
-                    <div class="degree">MBA - Erasmus for Young Entrepreneurs</div>
-                    <div class="education-content">
-                        <div class="school">
-                            <span class="country-flag flag-ro"></span>
-                            Young Entrepreneurs Program
-                        </div>
-                        <div class="year">2024</div>
-                    </div>
-                </div>
-                <div class="education-item">
-                    <div class="degree">Master's Degree - Accounting and Audit</div>
-                    <div class="education-content">
-                        <div class="school">
-                            <span class="country-flag flag-ua"></span>
-                            Odesa State Agrarian University
-                        </div>
-                        <div class="year">2007-2008</div>
-                    </div>
-                </div>
-                <div class="education-item">
-                    <div class="degree">Master's Degree - Agronomy</div>
-                    <div class="education-content">
-                        <div class="school">
-                            <span class="country-flag flag-ua"></span>
-                            Odesa State Agrarian University
-                        </div>
-                        <div class="year">2002-2007</div>
-                    </div>
-                </div>
-                <div class="education-item">
-                    <div class="degree">MBA - Viticulture</div>
-                    <div class="education-content">
-                        <div class="school">
-                            <span class="country-flag flag-fr"></span>
-                            Domaine GUILLOT-BROUX
-                        </div>
-                        <div class="year">2004-2005</div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">Languages</h2>
-                <div class="languages">
-                    <div class="language">
-                        <span><strong><span class="country-flag flag-ro"></span>Romanian</strong></span>
-                        <span>Native</span>
-                    </div>
-                    <div class="language">
-                        <span><strong><span class="country-flag flag-ua"></span>Ukrainian</strong></span>
-                        <span>Fluent</span>
-                    </div>
-                    <div class="language">
-                        <span><strong><span class="country-flag flag-ru"></span>Russian</strong></span>
-                        <span>Fluent</span>
-                    </div>
-                    <div class="language">
-                        <span><strong><span class="country-flag flag-fr"></span>French</strong></span>
-                        <span>Advanced</span>
-                    </div>
-                    <div class="language">
-                        <span><strong>🇺🇸 English</strong></span>
-                        <span>Intermediate</span>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">Core Competencies</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4>Digital Automation & AI</h4>
-                        <div class="skill-list">
-                            Telegram & WhatsApp bot development, Process automation (Make.com), ChatGPT & Claude AI integration, Workflow optimization, Customer support chatbots, Social media automation
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Technical Support</h4>
-                        <div class="skill-list">
-                            Problem diagnosis, Software/Hardware configuration, Customer support, Remote support, Technical troubleshooting
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Web Development & Design</h4>
-                        <div class="skill-list">
-                            WordPress, Wix, Tilda web development, UI/UX design (Canva), Video content creation (Movavi), Microsoft Office/Excel advanced, Data analysis
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Tools & Technologies</h4>
-                        <div class="skill-list">
-                            Make.com, SendPulse, Monday CRM, Microsoft Teams, ChatGPT API, Claude API, VPN, OLAP, Remote Desktop, ServiceNow, Linux administration
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">Projects & Case Studies</h2>
-                
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Monday.com CRM & Automation System</div>
-                            <div class="company">
-                                <span>📊</span>
-                                Client Relationship Management Platform
-                            </div>
-                        </div>
-                        <div class="job-date">
-                            <span style="color: #666; font-size: 14px;">Monday.com & Make.com</span>
-                        </div>
-                    </div>
-                    <div class="job-description">
-                        Comprehensive client relationship management platform with automated workflow integration. Manages insurance client database, contract lifecycle, and financial tracking with intelligent automation for contract renewals and commission calculations.
-                        
-                        <div style="margin-top: 15px;">
-                            <strong>Key Features:</strong>
-                            <ul style="margin-top: 8px;">
-                                <li>Complete client database management with contract categorization</li>
-                                <li>Automated contract expiration notifications and renewal workflows</li>
-                                <li>Contact information management with communication history</li>
-                                <li>Monthly insurance commission and rewards tracking</li>
-                                <li>Advanced search and filtering capabilities</li>
-                                <li>Data backup and monitoring tools</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="skills-list">
-                            <strong>Technologies:</strong> Monday.com Platform, Make.com API, Workflow Automation, Financial Tracking, Database Management
-                        </div>
-                        
-                        <div style="margin-top: 15px;">
-                            <img src="https://raw.githubusercontent.com/Alexhohner2024/my-resume/main/img3.JPG" alt="Monday.com CRM Dashboard" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Social Media Automation Platform</div>
-                            <div class="company">
-                                <span>📱</span>
-                                Automated Facebook/Instagram/TikTok Posting System
-                            </div>
-                        </div>
-                        <div class="job-date">
-                            <span style="color: #666; font-size: 14px;">Make.com & AI Integration</span>
-                        </div>
-                    </div>
-                    <div class="job-description">
-                        Fully automated social media management system that parses content from source Facebook pages, intelligently rewrites content using AI, and publishes to multiple social media platforms without human intervention. Enables consistent brand presence across Facebook, Instagram, and TikTok with customized messaging.
-
-                        <div style="margin-top: 15px;">
-                            <strong>Key Features:</strong>
-                            <ul style="margin-top: 8px;">
-                                <li>Automatic content parsing from Facebook public pages</li>
-                                <li>AI-powered content rewriting and adaptation using custom prompts</li>
-                                <li>Automated multi-platform posting (Facebook, Instagram, TikTok)</li>
-                                <li>Content formatting and visual optimization for each platform</li>
-                                <li>Zero human intervention - fully automated workflow</li>
-                                <li>Scheduled posting with optimal timing algorithms</li>
-                            </ul>
-                        </div>
-
-                        <div class="skills-list">
-                            <strong>Technologies:</strong> Make.com, Facebook Graph API, Instagram API, TikTok API, Anthropic Claude API, Content Parsing, Social Media Automation
-                        </div>
-
-                        <div style="margin-top: 15px;">
-                            <img src="https://raw.githubusercontent.com/Alexhohner2024/my-resume/main/DestineSMM.JPG" alt="Social Media Automation Dashboard" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Insurance Automation Bot</div>
-                            <div class="company">
-                                <span>🤖</span>
-                                Automated Insurance Processing Workflow
-                            </div>
-                        </div>
-                        <div class="job-date">
-                            <span style="color: #666; font-size: 14px;">Make.com Automation</span>
-                        </div>
-                    </div>
-                    <div class="job-description">
-                        Automated workflow for processing insurance documents via Telegram integration. Receives PDF insurance documents, extracts key data, and automatically updates Monday.com dashboard with policy information and client notifications.
-
-                        <div style="margin-top: 15px;">
-                            <strong>Key Features:</strong>
-                            <ul style="margin-top: 8px;">
-                                <li>PDF document processing via Telegram bot</li>
-                                <li>Automated data extraction using PDF-Extractor service</li>
-                                <li>Monday.com CRM integration and file upload</li>
-                                <li>AI-generated client notification messages</li>
-                                <li>End-to-end insurance policy management</li>
-                            </ul>
-                        </div>
-
-                        <div class="skills-list">
-                            <strong>Technologies:</strong> Telegram Bot API, Make.com, Monday.com API, Anthropic Claude API, Serverless Architecture
-                        </div>
-
-                        <div style="margin-top: 15px;">
-                            <img src="https://raw.githubusercontent.com/Alexhohner2024/my-resume/main/image1.JPG" alt="Insurance Automation Workflow" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">PDF-Extractor</div>
-                            <div class="company">
-                                <span>📄</span>
-                                Automated Document Processing Tool
-                            </div>
-                        </div>
-                        <div class="job-date">
-                            <a href="https://github.com/Alexhohner2024/pdf-extractor" target="_blank" style="color: #3498db; text-decoration: none;">
-                                GitHub Repository
-                            </a>
-                        </div>
-                    </div>
-                    <div class="job-description">
-                        Automated tool for extracting key data from PDF documents. Parses uploaded PDF files and extracts structured data using regex patterns for further processing in business workflows.
-                        
-                        <div style="margin-top: 15px;">
-                            <strong>Key Features:</strong>
-                            <ul style="margin-top: 8px;">
-                                <li>PDF parsing via API endpoint</li>
-                                <li>Structured data extraction using customizable regex patterns</li>
-                                <li>Returns data formatted for automated processing</li>
-                                <li>Serverless deployment ready</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="skills-list">
-                            <strong>Technologies:</strong> JavaScript, pdf-parse, Vercel, Serverless Architecture, API Development, Regex Patterns
-                        </div>
-                        
-                        <div style="margin-top: 15px;">
-                            <img src="https://raw.githubusercontent.com/Alexhohner2024/my-resume/main/img2.JPG" alt="PDF Extractor API Response" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
+    <div class="header-meta">
+      <span>Constanța</span>
+      <time data-clock datetime="">12:00</time>
     </div>
 
-    <script>
-        function printResume() {
-            window.print();
-        }
-        
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.key === 'p') {
-                e.preventDefault();
-                printResume();
-            }
-        });
-    </script>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-lbl">Menu</span>
+      <span class="menu-ico" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav class="site-menu" id="site-menu" aria-label="Menu">
+    <ol>
+      <li><a href="#profile"><span class="m-n">01</span><span class="m-t">Profile</span><span class="m-d">Insurance expert, AI trainer</span></a></li>
+      <li><a href="#experience"><span class="m-n">02</span><span class="m-t">Experience</span><span class="m-d">Work, role by role</span></a></li>
+      <li><a href="#projects"><span class="m-n">03</span><span class="m-t">Projects</span><span class="m-d">Five systems in short</span></a></li>
+      <li><a href="#skills"><span class="m-n">04</span><span class="m-t">Skills</span><span class="m-d">Tools and judgement</span></a></li>
+      <li><a href="#education"><span class="m-n">05</span><span class="m-t">Education</span><span class="m-d">Degrees and languages</span></a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero grid" aria-labelledby="hero-title">
+    <p class="label hero-kicker">
+      <span>Alexandru Babaian</span>
+      <span>Curriculum vitae · December 2026</span>
+    </p>
+
+    <h1 class="display-xl hero-title" id="hero-title">
+      <span class="line">AI Trainer &amp;</span>
+      <span class="line">Automation</span>
+      <span class="line">Specialist.</span>
+    </h1>
+
+    <div class="hero-side">
+      <p class="statement">I train and evaluate AI on real insurance work — turning expert judgement into tasks, criteria and checks a model can be scored against. I also build the automations that do the work: bots, document pipelines and publishing flows that run without anyone at the keyboard.</p>
+      <div class="actions hero-actions">
+        <button class="btn" type="button" data-print>
+          <span>Print / Save PDF</span>
+          <svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <a class="more" href="mailto:alex.babaian2008@gmail.com"><span>Email me</span><svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </div>
+
+    <dl class="hero-figures">
+      <div><dt>In the field since</dt><dd>2007</dd></div>
+      <div><dt>Languages</dt><dd>05</dd></div>
+      <div><dt>AI training since</dt><dd>2025</dd></div>
+    </dl>
+
+    <ul class="contact-strip" aria-label="Contact details">
+      <li>
+        <span class="label">Email</span>
+        <a href="mailto:alex.babaian2008@gmail.com">alex.babaian2008@gmail.com</a>
+      </li>
+      <li>
+        <span class="label">Phone</span>
+        <a href="tel:+40755741613">+40 755 741 613</a>
+      </li>
+      <li>
+        <span class="label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/oleksandr-babaian-83a803151" target="_blank" rel="noopener">oleksandr-babaian <span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <span class="label">Based in</span>
+        <span>Constanța, Romania</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="resume-section" id="profile" aria-labelledby="profile-title">
+    <header class="section-head grid">
+      <p class="label section-label">01 · Profile</p>
+      <h2 class="display-lg" id="profile-title">Insurance expert,<br>AI trainer.</h2>
+      <p class="statement section-statement">Claims, broking, support and automation — now pointed at training the models that will do the work.</p>
+    </header>
+
+    <div class="about-body">
+      <div class="about-copy">
+        <p>I’m an insurance professional with a background across claims, broking, logistics and technical support — working in Romania and Ukraine since 2007. Since 2025 I’ve been training and evaluating AI at Mercor, turning real insurance work into prompts, reference answers and grading criteria for frontier models.</p>
+        <p>Alongside that I build automations: Telegram bots, document pipelines, CRM workflows and content systems, mostly with AI as a pair. The thread through both is the same — understand the process properly, then make it repeatable.</p>
+      </div>
+
+      <dl class="about-facts">
+        <div><dt>Based in</dt><dd>Constanța, Romania</dd></div>
+        <div><dt>Focus</dt><dd>AI training &amp; evaluation · Insurance domain</dd></div>
+        <div><dt>Automation</dt><dd>Make.com · n8n · Telegram · Claude &amp; ChatGPT APIs</dd></div>
+        <div><dt>Languages</dt><dd>Romanian, Ukrainian, Russian, French, English</dd></div>
+        <div><dt>Currently</dt><dd>AI Trainer at Mercor, remote</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="resume-section" id="experience" aria-labelledby="experience-title">
+    <header class="section-head grid">
+      <p class="label section-label">02 · Experience</p>
+      <h2 class="display-lg" id="experience-title">Work,<br>role by role.</h2>
+      <p class="statement section-statement">Everything, newest first — AI training, insurance, logistics and support, each with what it involved.</p>
+    </header>
+
+    <div class="experience-list">
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Jan 2025 — Present</p>
+          <p class="job-place">Remote</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">Mercor</h3>
+          <p class="job-role">AI Trainer</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Train and evaluate AI models on real insurance workflows, from policy and claim documents to multi-step client scenarios</li>
+            <li>Write prompts, reference answers and pass/fail rubrics that make model evaluation objective and reproducible</li>
+            <li>Review model trajectories, verify outputs against source documents and application records, and flag scoring gaps</li>
+            <li>Turn expert insurance judgement into criteria other evaluators can apply consistently</li>
+          </ul>
+          <p class="job-stack">AI evaluation · Prompt &amp; rubric design · Trajectory review · Insurance domain · Claude · ChatGPT</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Oct 2024 — Present</p>
+          <p class="job-place">Romania</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">iSellMore SFA Solutions</h3>
+          <p class="job-role">IT Support Engineer</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Provide comprehensive technical support to multilingual clients</li>
+            <li>Diagnose and resolve complex user problems across different language versions</li>
+            <li>Test software localization accuracy for Romanian, Russian and Ukrainian interfaces</li>
+            <li>Identify and report localization bugs in internal bug-tracking systems</li>
+            <li>Configure and maintain software and hardware for international users</li>
+            <li>Train clients in IT product usage with multilingual documentation</li>
+            <li>Document and report client requests with linguistic precision</li>
+          </ul>
+          <p class="job-stack">VPN · OLAP · Networking · Office 365 · Jira · iOS · Microsoft Exchange · Remote Desktop · Microsoft Teams · Monday CRM · Binotel</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Feb 2024 — Present</p>
+          <p class="job-place">Romania</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">Destine Broker de Asigurare-Reasigurare</h3>
+          <p class="job-role">Insurance Broker</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Manage insurance policies and client relationships</li>
+            <li>Process multilingual documentation for international clients</li>
+            <li>Ensure quality of translated insurance materials</li>
+            <li>Handle sales and client communication in multiple languages</li>
+            <li>Built and maintain the Monday.com CRM and Make.com automations behind daily brokerage operations</li>
+          </ul>
+          <p class="job-stack">Sales · Insurance · Auto · Life · Health insurance · Communication &amp; negotiation · Multilingual documentation · Monday.com · Make.com</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Feb 2022 — Jul 2023</p>
+          <p class="job-place">Romania</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">Tulcea Humanitarian Logistics Hub</h3>
+          <p class="job-role">Logistics Officer</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Processed customs documents in multiple languages</li>
+            <li>Managed humanitarian goods arrivals and documentation</li>
+            <li>Collaborated with international customs brokers</li>
+            <li>Controlled quality of multilingual shipping documentation</li>
+            <li>Coordinated loading and unloading operations</li>
+          </ul>
+          <p class="job-stack">Customs operations · Document management · International logistics · Quality control · Multilingual documentation</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Sep 2018 — Feb 2022</p>
+          <p class="job-place">Ukraine</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">BIO-Consulting Ukraine Ltd</h3>
+          <p class="job-role">Maritime Agent</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Registered incoming and outgoing ship declarations</li>
+            <li>Provided multilingual support for customs commissions</li>
+            <li>Represented ship interests in international port operations</li>
+            <li>Accompanied tourists with multilingual guide services</li>
+            <li>Managed international maritime documentation</li>
+          </ul>
+          <p class="job-stack">Maritime operations · Customs declarations · International relations · Tourism services · Multilingual support</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Sep 2017 — May 2019</p>
+          <p class="job-place">Ukraine / Canada</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">Ukrainian Horticulture Business Development Project (UHBDP)</h3>
+          <p class="job-role">Project Manager</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Managed key initiatives supporting Ukraine’s horticultural sector development</li>
+            <li>Supervised project operations and coordinated with stakeholders</li>
+            <li>Implemented strategies for productivity, market access and sustainability for local farmers</li>
+            <li>Facilitated training programs for agricultural communities</li>
+            <li>Promoted environmentally friendly practices in the agricultural sector</li>
+            <li>Led multichannel marketing initiatives for agricultural products</li>
+          </ul>
+          <p class="job-stack">Project management · Team leadership · Strategic planning · Stakeholder coordination · Digital marketing · Multichannel marketing · Training facilitation</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Jun 2015 — Present</p>
+          <p class="job-place">Ukraine</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">PJSC TAS Insurance Company</h3>
+          <p class="job-role">Insurance Broker</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Supervise daily branch operations and ensure compliance with company standards</li>
+            <li>Manage and train teams to improve performance and customer satisfaction</li>
+            <li>Develop and implement sales and marketing strategies</li>
+            <li>Monitor branch performance through financial analysis</li>
+          </ul>
+          <p class="job-stack">Branch operations · Team management · Sales &amp; marketing · Financial analysis</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Mar 2008 — Jun 2015</p>
+          <p class="job-place">Ukraine</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">Insurance PJSC Krona</h3>
+          <p class="job-role">Head of Claims Department</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Evaluated and analyzed client damages with high accuracy</li>
+            <li>Managed multilingual claim documentation and processing</li>
+            <li>Ensured compensation calculations met policy terms</li>
+            <li>Optimized internal processes and reduced resolution time</li>
+            <li>Provided emergency support and clear communication to international clients</li>
+            <li>Maintained high customer satisfaction across language barriers</li>
+          </ul>
+          <p class="job-stack">Claims assessment · Process optimization · Client communication · Quality assurance · Multilingual support · Microsoft Office</p>
+        </div>
+      </article>
+
+      <article class="job grid reveal">
+        <div class="job-period">
+          <p class="label">Mar 2007 — Present</p>
+          <p class="job-place">Romania / Ukraine</p>
+        </div>
+        <div class="job-main">
+          <h3 class="job-company">Freelance</h3>
+          <p class="job-role">Service Desk Specialist</p>
+        </div>
+        <div class="job-body">
+          <ul class="job-points">
+            <li>Record and resolve technical problems across multiple platforms and languages</li>
+            <li>Process service requests and provide technical support through multiple channels</li>
+            <li>Test web and mobile applications for localization accuracy</li>
+            <li>Execute test cases for linguistic and functional quality</li>
+            <li>Plan and implement IT changes with localization requirements in mind</li>
+            <li>Monitor systems and investigate recurring localization issues</li>
+            <li>Collaborate with international teams on cross-language compatibility</li>
+          </ul>
+          <p class="job-stack">Windows · Linux · VPN · Active Directory · Networking · Office 365 · Windows Server · Microsoft Exchange · Google Docs · ServiceNow · Network administration · Localization testing</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="resume-section" id="projects" aria-labelledby="projects-title">
+    <header class="section-head grid">
+      <p class="label section-label">03 · Selected projects</p>
+      <h2 class="display-lg" id="projects-title">Built to run<br>without me.</h2>
+      <p class="statement section-statement">Five systems in a few lines each. Full case studies and screenshots will live in the portfolio.</p>
+    </header>
+
+    <!-- TODO: when the portfolio is published, add its link here and to the footer. -->
+    <ol class="catalog projects-list">
+      <li class="catalog-row reveal">
+        <span class="cat-num">01</span>
+        <div class="cat-main">
+          <h3>Monday.com CRM &amp; Automation</h3>
+          <p>Client database, contract lifecycle, renewal reminders and commission tracking for a brokerage — built on Monday.com and wired together with Make.com.</p>
+        </div>
+        <dl class="cat-facts">
+          <div><dt>Stack</dt><dd>Monday.com · Make.com</dd></div>
+        </dl>
+      </li>
+      <li class="catalog-row reveal">
+        <span class="cat-num">02</span>
+        <div class="cat-main">
+          <h3>Insurance Automation Bot</h3>
+          <p>Telegram to PDF to CRM: extracts policy data, uploads documents to Monday.com and writes the client notification with AI.</p>
+        </div>
+        <dl class="cat-facts">
+          <div><dt>Stack</dt><dd>Telegram Bot API · Make.com · Monday.com API · Claude API</dd></div>
+        </dl>
+      </li>
+      <li class="catalog-row reveal">
+        <span class="cat-num">03</span>
+        <div class="cat-main">
+          <h3>Social Media Automation</h3>
+          <p>Parses source pages, rewrites posts with AI and publishes to Facebook, Instagram and TikTok on a schedule — no manual step.</p>
+        </div>
+        <dl class="cat-facts">
+          <div><dt>Stack</dt><dd>Make.com · Meta APIs · TikTok API · Claude API</dd></div>
+        </dl>
+      </li>
+      <li class="catalog-row reveal">
+        <span class="cat-num">04</span>
+        <div class="cat-main">
+          <h3>PDF-Extractor</h3>
+          <p>A serverless API that turns uploaded PDFs into structured JSON with configurable regex patterns.</p>
+        </div>
+        <dl class="cat-facts">
+          <div><dt>Stack</dt><dd>JavaScript · Vercel · REST</dd></div>
+        </dl>
+      </li>
+      <li class="catalog-row reveal">
+        <span class="cat-num">05</span>
+        <div class="cat-main">
+          <h3>Support Chatbots</h3>
+          <p>Telegram and WhatsApp assistants for customer support and lead intake, with AI-written answers and a clean human handover.</p>
+        </div>
+        <dl class="cat-facts">
+          <div><dt>Stack</dt><dd>Telegram Bot API · WhatsApp Business API · Make.com · LLM prompts</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </section>
+
+  <section class="resume-section" id="skills" aria-labelledby="skills-title">
+    <header class="section-head grid">
+      <p class="label section-label">04 · Skills &amp; tools</p>
+      <h2 class="display-lg" id="skills-title">Tools and<br>judgement.</h2>
+      <p class="statement section-statement">What I work with, grouped by where it shows up — AI training first.</p>
+    </header>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <p class="label">01 · AI training &amp; evaluation</p>
+        <h3>Evaluation and criteria</h3>
+        <p>Prompt &amp; rubric design · Reference answers · Trajectory review · Model grading · Insurance domain expertise · Claude · ChatGPT · Claude Code</p>
+      </div>
+      <div class="skill-card reveal">
+        <p class="label">02 · Automation &amp; APIs</p>
+        <h3>Bots and pipelines</h3>
+        <p>Make.com · n8n · Telegram Bot API · WhatsApp · Monday.com API · Meta &amp; TikTok APIs · REST · JSON · webhooks · Vercel serverless</p>
+      </div>
+      <div class="skill-card reveal">
+        <p class="label">03 · Support &amp; QA</p>
+        <h3>Diagnosis and verification</h3>
+        <p>Windows · Linux · VPN · Active Directory · Office 365 · Exchange · Teams · Jira · ServiceNow · Remote Desktop · functional &amp; localization testing · bug reporting</p>
+      </div>
+      <div class="skill-card reveal">
+        <p class="label">04 · Web, data &amp; office</p>
+        <h3>Build and document</h3>
+        <p>JavaScript · HTML/CSS · regex · Git/GitHub · WordPress · Wix · Tilda · Excel (advanced) · OLAP · data analysis · Google Workspace · Canva</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="resume-section" id="education" aria-labelledby="education-title">
+    <header class="section-head grid">
+      <p class="label section-label">05 · Education &amp; languages</p>
+      <h2 class="display-lg" id="education-title">Papers and<br>languages.</h2>
+      <p class="statement section-statement">Five qualifications and five working languages, across Romania, Ukraine and France.</p>
+    </header>
+
+    <div class="edu-body grid">
+      <ol class="edu-list">
+        <li class="edu-row reveal">
+          <span class="label edu-year">2024</span>
+          <div>
+            <h3 class="edu-degree">Certified Insurance Distributor and Reinsurer Manager</h3>
+            <p class="edu-school">Institute of Financial Studies (ISF) · Romania</p>
+          </div>
+        </li>
+        <li class="edu-row reveal">
+          <span class="label edu-year">2024</span>
+          <div>
+            <h3 class="edu-degree">MBA — Erasmus for Young Entrepreneurs</h3>
+            <p class="edu-school">Young Entrepreneurs Program · Romania</p>
+          </div>
+        </li>
+        <li class="edu-row reveal">
+          <span class="label edu-year">2007–2008</span>
+          <div>
+            <h3 class="edu-degree">Master’s Degree — Accounting and Audit</h3>
+            <p class="edu-school">Odesa State Agrarian University · Ukraine</p>
+          </div>
+        </li>
+        <li class="edu-row reveal">
+          <span class="label edu-year">2002–2007</span>
+          <div>
+            <h3 class="edu-degree">Master’s Degree — Agronomy</h3>
+            <p class="edu-school">Odesa State Agrarian University · Ukraine</p>
+          </div>
+        </li>
+        <li class="edu-row reveal">
+          <span class="label edu-year">2004–2005</span>
+          <div>
+            <h3 class="edu-degree">MBA — Viticulture</h3>
+            <p class="edu-school">Domaine Guillot-Broux · France</p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="lang-block" aria-labelledby="langs-title">
+        <p class="label lang-label" id="langs-title">Languages</p>
+        <ul class="lang-list">
+          <li><span class="lang-name">Romanian</span><span class="lang-level">Native</span></li>
+          <li><span class="lang-name">Ukrainian</span><span class="lang-level">Fluent</span></li>
+          <li><span class="lang-name">Russian</span><span class="lang-level">Fluent</span></li>
+          <li><span class="lang-name">French</span><span class="lang-level">Advanced</span></li>
+          <li><span class="lang-name">English</span><span class="lang-level">Intermediate</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-top">
+    <p class="label footer-k">Contact</p>
+    <a class="footer-hero" href="mailto:alex.babaian2008@gmail.com" aria-label="Email Alexandru Babaian at alex.babaian2008@gmail.com">
+      <span class="footer-hero-w">Get in touch</span>
+      <span class="footer-hero-meta">alex.babaian2008@gmail.com <svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </a>
+    <p class="footer-lede">Open to AI-training, evaluation and automation work with an insurance edge — remote, across time zones, in English, Romanian, Ukrainian or Russian.</p>
+  </div>
+
+  <div class="wrap footer-cols">
+    <div>
+      <h2 class="label footer-k">Details</h2>
+      <ul>
+        <li><a href="mailto:alex.babaian2008@gmail.com">alex.babaian2008@gmail.com</a></li>
+        <li><a href="tel:+40755741613">+40 755 741 613</a></li>
+        <li><a href="https://www.linkedin.com/in/oleksandr-babaian-83a803151" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li>Constanța, Romania</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="label footer-k">On this page</h2>
+      <ul>
+        <li><a href="#profile">01 Profile</a></li>
+        <li><a href="#experience">02 Experience</a></li>
+        <li><a href="#projects">03 Projects</a></li>
+        <li><a href="#skills">04 Skills</a></li>
+        <li><a href="#education">05 Education</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="label footer-k">Appearance &amp; print</h2>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+        <button type="button" data-theme-set="auto">Auto</button>
+      </div>
+      <button class="btn footer-print" type="button" data-print>
+        <span>Print / Save PDF</span>
+        <svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap footer-base">
+    <p>Alexandru Babaian · AI Trainer &amp; Automation Specialist</p>
+    <p>Constanța, Romania · December 2026</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
 </body>
 </html>
